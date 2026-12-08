@@ -1,3 +1,46 @@
 ---
-return Astro.redirect('/page/home', 302);
+import Layout from '~/layouts/Layout.astro';
+
+const cards = [
+  {
+    title: 'No environment variables',
+    body: 'Nothing to configure before it runs. The site builds from the files in this project.',
+  },
+  {
+    title: 'Static by default',
+    body: 'Every page is built ahead of time, so it loads fast and there is no server to keep happy.',
+  },
+  {
+    title: 'Ready to edit',
+    body: 'Pages live in src/pages and share one layout. Add a file, get a page.',
+  },
+];
 ---
+
+<Layout
+  title="Astro Starter Kit"
+  description="A small static Astro site, ready to deploy to Webflow Cloud."
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>A clean start, built as a static site.</h1>
+      <p>
+        No CMS to connect and no keys to set. Edit the pages in this project, publish, and what you
+        see here is what ships.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cards">
+      {
+        cards.map((card) => (
+          <article class="card">
+            <h2>{card.title}</h2>
+            <p>{card.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
